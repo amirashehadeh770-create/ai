@@ -19,10 +19,13 @@ const BUILDERS = { motorcycle: buildMotorcycle, car: buildCar };
 export default function Vehicle3D({
   kind,
   color,
+  accent,
   className,
 }: {
   kind: ShowroomVehicle;
   color: string;
+  /** Store accent colour used for rims, trim and the rim light. */
+  accent: string;
   className?: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -67,14 +70,14 @@ export default function Vehicle3D({
     key.shadow.camera.bottom = -3.5;
     key.shadow.radius = 6;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xd4bd8a, 1.6);
+    const rim = new THREE.DirectionalLight(accent, 1.6);
     rim.position.set(-5, 3, -4);
     scene.add(rim);
 
     // Vehicle
     const group = new THREE.Group();
     scene.add(group);
-    const kit = createVehicleKit(group, targetColor.current);
+    const kit = createVehicleKit(group, targetColor.current, accent);
     const model = BUILDERS[kind](kit);
     group.rotation.y = 0.5;
 
@@ -150,7 +153,7 @@ export default function Vehicle3D({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [kind]);
+  }, [kind, accent]);
 
   return <div ref={hostRef} className={className} />;
 }

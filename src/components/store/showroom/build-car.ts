@@ -8,7 +8,7 @@ const TRACK_Z = 0.82;
 /** Low sports coupe, ~4.3 units long, front facing +x. */
 export function buildCar(kit: VehicleKit): VehicleModel {
   const { group, add, box, ellipsoid, tube, v, mat } = kit;
-  const { body, chrome, darkMetal, rubber, tintedGlass, headlight, taillight, gold } = mat;
+  const { body, chrome, darkMetal, rubber, tintedGlass, headlight, taillight, accent } = mat;
 
   // Lower body: side profile with wheel arches, extruded across the width.
   const arch = WHEEL_R + 0.1;
@@ -76,13 +76,13 @@ export function buildCar(kit: VehicleKit): VehicleModel {
   }
   box([-1.95, 1.14, 0], [0.38, 0.035, 1.75], body);
 
-  // Side mirrors and gold side stripe
+  // Side mirrors and accent side stripe
   for (const z of [-0.95, 0.95]) {
     ellipsoid([0.35, 0.98, z], [0.1, 0.06, 0.06], body);
-    box([0.0, 0.5, z * 0.94], [2.0, 0.025, 0.01], gold);
+    box([0.0, 0.5, z * 0.94], [2.0, 0.025, 0.01], accent);
   }
 
-  // Wheels: wide tyres, dark rims with gold spokes
+  // Wheels: wide tyres, dark rims with accent spokes
   const wheels: THREE.Group[] = [];
   for (const x of [-AXLE_X, AXLE_X]) {
     for (const side of [-1, 1]) {
@@ -95,13 +95,13 @@ export function buildCar(kit: VehicleKit): VehicleModel {
       rim.rotation.x = Math.PI / 2;
       add(rim, g);
       const face = side * 0.14;
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 20), gold);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 20), accent);
       hub.rotation.x = Math.PI / 2;
       hub.position.z = face;
       add(hub, g);
       for (let i = 0; i < 5; i++) {
         const angle = (i / 5) * Math.PI * 2;
-        const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.22, 0.02), gold);
+        const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.22, 0.02), accent);
         spoke.position.set(Math.sin(angle) * 0.12, Math.cos(angle) * 0.12, face);
         spoke.rotation.z = -angle;
         add(spoke, g);

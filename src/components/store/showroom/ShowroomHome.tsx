@@ -23,6 +23,7 @@ export function ShowroomHome({
   bannerImage,
   vehicle,
   vehicleColors,
+  accent,
   categories,
   allProducts,
   products,
@@ -35,6 +36,7 @@ export function ShowroomHome({
   bannerImage: string;
   vehicle: ShowroomVehicle;
   vehicleColors: string[];
+  accent: string;
   categories: Category[];
   allProducts: Product[];
   products: Product[];
@@ -68,7 +70,7 @@ export function ShowroomHome({
 
   return (
     <div className="text-moto-ink">
-      <ShowroomHero slides={slides} tabs={tabs} vehicle={vehicle} vehicleColors={vehicleColors} />
+      <ShowroomHero slides={slides} tabs={tabs} vehicle={vehicle} vehicleColors={vehicleColors} accent={accent} />
 
       <ShowroomGallery items={gallery} />
 
@@ -140,7 +142,7 @@ export function ShowroomHome({
               />
               <button
                 type="submit"
-                className="bg-moto-gold px-4 text-xs font-extrabold tracking-wide text-moto-deep uppercase transition hover:brightness-110"
+                className="bg-moto-accent px-4 text-xs font-extrabold tracking-wide text-moto-on-accent uppercase transition hover:brightness-110"
               >
                 {t.showroom.search}
               </button>
@@ -164,7 +166,7 @@ export function ShowroomHome({
               <Link
                 key={product.id}
                 href={`${base}/product/${product.slug}`}
-                className="group overflow-hidden rounded-2xl bg-moto-ink/[0.04] ring-1 ring-moto-ink/10 transition hover:ring-moto-gold/60"
+                className="group overflow-hidden rounded-2xl bg-moto-ink/[0.04] ring-1 ring-moto-ink/10 transition hover:ring-moto-accent/60"
               >
                 <div className="aspect-square overflow-hidden">
                   <Image
@@ -177,7 +179,7 @@ export function ShowroomHome({
                 </div>
                 <div className="p-4">
                   <h3 className="text-sm font-semibold">{product.name}</h3>
-                  <p className="mt-1 text-sm font-bold text-moto-gold">{formatPrice(product.priceCents)}</p>
+                  <p className="mt-1 text-sm font-bold text-moto-accent">{formatPrice(product.priceCents)}</p>
                 </div>
               </Link>
             ))}
@@ -195,7 +197,7 @@ function FilterPill({ href, active, label }: { href: string; active: boolean; la
     <Link
       href={href}
       className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide uppercase transition ${
-        active ? "bg-moto-gold text-moto-deep" : "text-moto-ink/75 ring-1 ring-moto-ink/15 hover:text-moto-ink"
+        active ? "bg-moto-accent text-moto-on-accent" : "text-moto-ink/75 ring-1 ring-moto-ink/15 hover:text-moto-ink"
       }`}
     >
       + {label}

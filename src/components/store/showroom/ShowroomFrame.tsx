@@ -12,11 +12,15 @@ type Category = { slug: string; name: string };
 export function ShowroomFrame({
   storeSlug,
   storeName,
+  accent,
+  onAccent,
   categories,
   children,
 }: {
   storeSlug: string;
   storeName: string;
+  accent: string;
+  onAccent: string;
   categories: Category[];
   children: React.ReactNode;
 }) {
@@ -44,7 +48,10 @@ export function ShowroomFrame({
   ];
 
   return (
-    <div className="font-moto relative flex min-h-full flex-1 bg-moto-deep text-moto-ink">
+    <div
+      className="font-moto relative flex min-h-full flex-1 bg-moto-deep text-moto-ink"
+      style={{ "--color-moto-accent": accent, "--color-moto-on-accent": onAccent } as React.CSSProperties}
+    >
       {/* Ambient teal glow behind everything */}
       <div
         aria-hidden
@@ -101,7 +108,7 @@ export function ShowroomFrame({
               >
                 <CartIcon />
                 {count > 0 && (
-                  <span className="absolute -end-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-moto-gold px-1 text-[10px] font-bold text-moto-deep">
+                  <span className="absolute -end-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-moto-accent px-1 text-[10px] font-bold text-moto-on-accent">
                     {count}
                   </span>
                 )}
@@ -150,7 +157,7 @@ export function ShowroomFrame({
             </button>
             <nav className="flex flex-col gap-5 text-lg font-bold uppercase tracking-wide">
               {nav.map((item) => (
-                <Link key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="hover:text-moto-gold">
+                <Link key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="hover:text-moto-accent">
                   {item.label}
                 </Link>
               ))}
@@ -166,7 +173,7 @@ export function ShowroomFrame({
                       <Link
                         href={`${base}?category=${c.slug}#products`}
                         onClick={() => setMenuOpen(false)}
-                        className="text-moto-ink/80 hover:text-moto-gold"
+                        className="text-moto-ink/80 hover:text-moto-accent"
                       >
                         + {c.name}
                       </Link>
@@ -196,7 +203,7 @@ function MenuButton({ label, onClick }: { label: string; onClick: () => void }) 
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] text-moto-ink transition hover:text-moto-gold"
+      className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] text-moto-ink transition hover:text-moto-accent"
     >
       <span className="h-[3px] w-6 rounded-full bg-current" />
       <span className="h-[3px] w-6 rounded-full bg-current" />

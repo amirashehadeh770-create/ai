@@ -25,14 +25,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ---------- "Showroom" storefront theme (used by Throttle Moto) ---------- */
+/* ---------- "Showroom" storefront theme (per-store accent set by ShowroomFrame) ---------- */
 @theme {
   --color-moto-deep: #0c1615;
   --color-moto-base: #111d1c;
   --color-moto-teal: #1f3f3a;
   --color-moto-ink: #edf1ee;
   --color-moto-mute: #9aa7a3;
-  --color-moto-gold: #d4bd8a;
+  --color-moto-accent: #d4bd8a;
+  --color-moto-on-accent: #0c1615;
 
   --animate-moto-in: moto-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 

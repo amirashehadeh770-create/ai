@@ -74,6 +74,7 @@ export default async function StoreHomePage({
         bannerImage={theme.bannerImage}
         vehicle={theme.vehicle}
         vehicleColors={theme.vehicleColors}
+        accent={theme.accent}
         categories={categories}
         allProducts={allProducts}
         products={products}

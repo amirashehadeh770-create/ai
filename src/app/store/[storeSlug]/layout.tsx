@@ -29,7 +29,8 @@ export default async function StoreLayout({
 
   const { t } = await getI18n();
 
-  if (getStoreTheme(store.slug).variant === "showroom") {
+  const theme = getStoreTheme(store.slug);
+  if (theme.variant === "showroom") {
     const categories = await prisma.category.findMany({
       where: { storeId: store.id },
       orderBy: { name: "asc" },
@@ -37,7 +38,13 @@ export default async function StoreLayout({
     });
     return (
       <div className={`${montserrat.variable} flex min-h-full flex-1 flex-col`}>
-        <ShowroomFrame storeSlug={store.slug} storeName={store.name} categories={categories}>
+        <ShowroomFrame
+          storeSlug={store.slug}
+          storeName={store.name}
+          accent={theme.accent}
+          onAccent={theme.onAccent}
+          categories={categories}
+        >
           {children}
         </ShowroomFrame>
       </div>

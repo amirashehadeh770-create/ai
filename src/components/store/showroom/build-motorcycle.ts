@@ -4,7 +4,7 @@ import type { VehicleKit, VehicleModel } from "./vehicle-kit";
 /** Sport scooter / motorcycle, ~3.3 units long, front facing +x. */
 export function buildMotorcycle(kit: VehicleKit): VehicleModel {
   const { group, add, tube, ellipsoid, v, mat } = kit;
-  const { body, gold, chrome, darkMetal, rubber, leather, glass, headlight, taillight } = mat;
+  const { body, accent, chrome, darkMetal, rubber, leather, glass, headlight, taillight } = mat;
 
   // Wheels
   const WHEEL_Y = 0.62;
@@ -13,15 +13,15 @@ export function buildMotorcycle(kit: VehicleKit): VehicleModel {
     const g = new THREE.Group();
     g.position.set(x, WHEEL_Y, 0);
     const tire = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.13, 20, 64), rubber);
-    const rimRing = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.035, 12, 64), gold);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.22, 20), gold);
+    const rimRing = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.035, 12, 64), accent);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.22, 20), accent);
     hub.rotation.x = Math.PI / 2;
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.015, 40), chrome);
     disc.rotation.x = Math.PI / 2;
     disc.position.z = 0.09;
     g.add(tire, rimRing, hub, disc);
     for (let i = 0; i < 5; i++) {
-      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.32, 0.05), gold);
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.32, 0.05), accent);
       const angle = (i / 5) * Math.PI * 2;
       spoke.position.set(Math.sin(angle) * 0.2, Math.cos(angle) * 0.2, 0);
       spoke.rotation.z = -angle;
@@ -55,9 +55,9 @@ export function buildMotorcycle(kit: VehicleKit): VehicleModel {
   tube(v(0.9, 1.6), v(0.25, 0.55), 0.045, darkMetal);
   tube(v(-0.25, 0.85), v(-1.0, 1.3), 0.035, darkMetal);
   for (const z of [-0.14, 0.14]) {
-    tube(v(-1.3, WHEEL_Y, z), v(-0.25, 0.8, z), 0.04, gold);
+    tube(v(-1.3, WHEEL_Y, z), v(-0.25, 0.8, z), 0.04, accent);
   }
-  tube(v(-0.95, 0.75, 0.16), v(-0.55, 1.3, 0.16), 0.04, gold); // shock
+  tube(v(-0.95, 0.75, 0.16), v(-0.55, 1.3, 0.16), 0.04, accent); // shock
   const engine = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.55, 0.42), darkMetal);
   engine.position.set(0.15, 0.78, 0);
   add(engine);

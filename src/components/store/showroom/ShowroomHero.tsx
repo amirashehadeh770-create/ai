@@ -28,11 +28,13 @@ export function ShowroomHero({
   tabs,
   vehicle,
   vehicleColors,
+  accent,
 }: {
   slides: ShowroomSlide[];
   tabs: Tab[];
   vehicle: ShowroomVehicle;
   vehicleColors: string[];
+  accent: string;
 }) {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
@@ -61,6 +63,7 @@ export function ShowroomHero({
           </span>
           <Vehicle3D
             kind={vehicle}
+            accent={accent}
             color={vehicleColors[index % vehicleColors.length]}
             className="relative aspect-[4/3] w-full max-w-[640px] cursor-grab active:cursor-grabbing"
           />
@@ -82,7 +85,7 @@ export function ShowroomHero({
                 {w}
               </span>
             ))}
-            <span className="block text-moto-gold">{lastWord}</span>
+            <span className="block text-moto-accent">{lastWord}</span>
           </h1>
 
           <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] text-moto-ink/70">
@@ -102,7 +105,7 @@ export function ShowroomHero({
 
           <Link
             href={slide.href}
-            className="mt-7 rounded-xl border-2 border-moto-gold px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-moto-ink shadow-[0_0_24px_-6px_rgba(212,189,138,0.5)] transition hover:bg-moto-gold hover:text-moto-deep"
+            className="mt-7 rounded-xl border-2 border-moto-accent px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-moto-ink shadow-[0_0_24px_-6px_color-mix(in_srgb,var(--color-moto-accent)_50%,transparent)] transition hover:bg-moto-accent hover:text-moto-on-accent"
           >
             {t.showroom.viewProduct}
           </Link>
@@ -113,7 +116,7 @@ export function ShowroomHero({
           type="button"
           onClick={() => go(index - 1)}
           aria-label={t.showroom.previous}
-          className="absolute start-1 top-1/2 hidden -translate-y-1/2 p-2 text-moto-ink/60 transition hover:text-moto-gold md:block"
+          className="absolute start-1 top-1/2 hidden -translate-y-1/2 p-2 text-moto-ink/60 transition hover:text-moto-accent md:block"
         >
           <Chevron />
         </button>
@@ -121,7 +124,7 @@ export function ShowroomHero({
           type="button"
           onClick={() => go(index + 1)}
           aria-label={t.showroom.next}
-          className="absolute end-1 top-1/2 hidden -translate-y-1/2 p-2 text-moto-ink/60 transition hover:text-moto-gold md:block"
+          className="absolute end-1 top-1/2 hidden -translate-y-1/2 p-2 text-moto-ink/60 transition hover:text-moto-accent md:block"
         >
           <Chevron flip />
         </button>
@@ -166,7 +169,7 @@ export function ShowroomHero({
               aria-label={t.showroom.goToSlide.replace("{n}", String(i + 1))}
               aria-current={i === index}
               className={`h-1.5 rounded-full transition-all ${
-                i === index ? "w-5 bg-moto-gold" : "w-1.5 bg-moto-ink/40 hover:bg-moto-ink/70"
+                i === index ? "w-5 bg-moto-accent" : "w-1.5 bg-moto-ink/40 hover:bg-moto-ink/70"
               }`}
             />
           ))}

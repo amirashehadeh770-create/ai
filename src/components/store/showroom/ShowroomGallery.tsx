@@ -36,7 +36,7 @@ export function ShowroomGallery({ items }: { items: ShowroomSlide[] }) {
           type="button"
           onClick={() => go(index - 1)}
           aria-label={t.showroom.previous}
-          className="absolute start-1 z-20 p-2 text-moto-ink/60 transition hover:text-moto-gold md:start-4"
+          className="absolute start-1 z-20 p-2 text-moto-ink/60 transition hover:text-moto-accent md:start-4"
         >
           <Chevron />
         </button>
@@ -59,7 +59,7 @@ export function ShowroomGallery({ items }: { items: ShowroomSlide[] }) {
           />
           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pt-12 pb-4 text-sm font-bold text-moto-ink">
             {current.name}
-            <span className="ms-3 font-medium text-moto-gold">{current.price}</span>
+            <span className="ms-3 font-medium text-moto-accent">{current.price}</span>
           </span>
         </Link>
 
@@ -71,7 +71,7 @@ export function ShowroomGallery({ items }: { items: ShowroomSlide[] }) {
           type="button"
           onClick={() => go(index + 1)}
           aria-label={t.showroom.next}
-          className="absolute end-1 z-20 p-2 text-moto-ink/60 transition hover:text-moto-gold md:end-4"
+          className="absolute end-1 z-20 p-2 text-moto-ink/60 transition hover:text-moto-accent md:end-4"
         >
           <Chevron flip />
         </button>
@@ -79,7 +79,7 @@ export function ShowroomGallery({ items }: { items: ShowroomSlide[] }) {
 
       <Link
         href={current.href}
-        className="relative mx-auto mt-6 block w-fit text-xs font-semibold uppercase tracking-[0.2em] text-moto-ink/80 hover:text-moto-gold"
+        className="relative mx-auto mt-6 block w-fit text-xs font-semibold uppercase tracking-[0.2em] text-moto-ink/80 hover:text-moto-accent"
       >
         {t.showroom.tapToView}
       </Link>

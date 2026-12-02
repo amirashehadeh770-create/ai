@@ -14,7 +14,7 @@ export type VehicleModel = {
   camera: THREE.Vector3;
 };
 
-export function createVehicleKit(group: THREE.Group, bodyColor: THREE.Color) {
+export function createVehicleKit(group: THREE.Group, bodyColor: THREE.Color, accentColor: THREE.ColorRepresentation) {
   const mat = {
     body: new THREE.MeshPhysicalMaterial({
       color: bodyColor.clone(),
@@ -23,7 +23,8 @@ export function createVehicleKit(group: THREE.Group, bodyColor: THREE.Color) {
       clearcoat: 1,
       clearcoatRoughness: 0.08,
     }),
-    gold: new THREE.MeshStandardMaterial({ color: 0xc9a86a, metalness: 1, roughness: 0.25 }),
+    /** Store accent: rims, spokes, trim. */
+    accent: new THREE.MeshStandardMaterial({ color: accentColor, metalness: 0.9, roughness: 0.25 }),
     chrome: new THREE.MeshStandardMaterial({ color: 0xe6e8ea, metalness: 1, roughness: 0.12 }),
     darkMetal: new THREE.MeshStandardMaterial({ color: 0x2b2f31, metalness: 0.8, roughness: 0.45 }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x111213, metalness: 0, roughness: 0.85 }),

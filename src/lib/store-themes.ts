@@ -8,8 +8,10 @@ export type StoreTheme =
   | { variant: "classic" }
   | {
       variant: "showroom";
-      /** Accent used for buttons and highlights in place of the store's accentColor. */
+      /** Accent used for buttons, highlights and 3D trim in place of the store's accentColor. */
       accent: string;
+      /** Text colour that stays readable on top of `accent`. */
+      onAccent: string;
       /** Wide banner shown at the top of the About section. */
       bannerImage: string;
       /** Which interactive 3D model the hero shows. */
@@ -21,14 +23,17 @@ export type StoreTheme =
 const THEMES: Record<string, StoreTheme> = {
   "redline-auto": {
     variant: "showroom",
-    accent: "#d4bd8a",
+    accent: "#dc2626", // Twin Turbo brand red
+    onAccent: "#ffffff",
     bannerImage: "/stores/twin-turbo-hero.jpg",
     vehicle: "car",
-    vehicleColors: ["#b3261e", "#cfd3d6", "#1f4d46", "#2a2e31", "#8a7350", "#2c3e66"],
+    // Lighter/neutral bodies first so the red trim stands out.
+    vehicleColors: ["#cfd3d6", "#1b1d1f", "#f1f1ef", "#b3261e", "#2a2e31", "#5b6770"],
   },
   "throttle-moto": {
     variant: "showroom",
     accent: "#d4bd8a",
+    onAccent: "#0c1615",
     bannerImage: "https://picsum.photos/seed/throttle-moto-ride/1600/600",
     vehicle: "motorcycle",
     vehicleColors: ["#cfd3d6", "#1f4d46", "#2a2e31", "#8a7350", "#5b6770", "#7a2a26"],
