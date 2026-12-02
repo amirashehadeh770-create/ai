@@ -2,8 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
+
+const Motorcycle3D = dynamic(() => import("./Motorcycle3D"), {
+  ssr: false,
+  loading: () => <div className="aspect-[4/3] w-full" />,
+});
+
+/** Bodywork colour of the 3D bike for each slide. */
+const BIKE_COLORS = ["#cfd3d6", "#1f4d46", "#2a2e31", "#8a7350", "#5b6770", "#7a2a26"];
 
 export type ShowroomSlide = {
   name: string;
@@ -34,22 +43,20 @@ export function ShowroomHero({ slides, tabs }: { slides: ShowroomSlide[]; tabs: 
     <section className="relative flex min-h-[min(calc(100svh-80px),860px)] flex-col overflow-hidden">
       <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-5 pt-6 pb-10 md:grid-cols-[1.15fr_1fr] md:px-16">
         {/* Product visual with oversized slide number behind it */}
-        <div key={`img-${index}`} className="animate-moto-in relative flex items-center justify-center">
+        <div className="animate-moto-in relative flex items-center justify-center">
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-[-25%] -top-24 flex select-none justify-center text-[13rem] leading-none font-black tracking-tighter text-moto-ink/[0.12] sm:text-[20rem] lg:text-[30rem]"
+            className="pointer-events-none absolute inset-x-[-25%] -top-24 flex select-none justify-center text-[13rem] leading-none font-black tracking-tighter text-moto-ink/[0.06] sm:text-[20rem] lg:text-[30rem]"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
-          <Image
-            src={slide.imageUrl}
-            alt={slide.name}
-            width={600}
-            height={600}
-            sizes="(min-width: 768px) 460px, 80vw"
-            priority={index === 0}
-            className="relative aspect-square w-full max-w-[460px] rounded-[2.5rem] object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] [mask-image:radial-gradient(75%_75%_at_50%_50%,#000_65%,transparent_100%)]"
+          <Motorcycle3D
+            color={BIKE_COLORS[index % BIKE_COLORS.length]}
+            className="relative aspect-[4/3] w-full max-w-[640px] cursor-grab active:cursor-grabbing"
           />
+          <p className="pointer-events-none absolute bottom-0 text-[11px] font-semibold uppercase tracking-[0.25em] text-moto-ink/50">
+            {t.showroom.dragToRotate}
+          </p>
         </div>
 
         {/* Copy */}
@@ -71,7 +78,17 @@ export function ShowroomHero({ slides, tabs }: { slides: ShowroomSlide[]; tabs: 
           <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] text-moto-ink/70">
             {t.showroom.price}
           </p>
-          <p className="text-2xl font-bold text-moto-ink">{slide.price}</p>
+          <div className="flex items-center gap-4">
+            <p className="text-2xl font-bold text-moto-ink">{slide.price}</p>
+            <Image
+              src={slide.imageUrl}
+              alt={slide.name}
+              width={112}
+              height={112}
+              priority={index === 0}
+              className="h-14 w-14 rounded-xl object-cover ring-1 ring-moto-ink/15"
+            />
+          </div>
 
           <Link
             href={slide.href}

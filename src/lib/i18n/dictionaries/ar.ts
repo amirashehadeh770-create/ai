@@ -88,6 +88,7 @@ export const ar: Dictionary = {
     next: "التالي",
     goToSlide: "الانتقال إلى الشريحة {n}",
     gallery: "المعرض",
+    dragToRotate: "اسحب للتدوير",
     tapToView: "اضغط لعرض المزيد",
     aboutTitle: "من",
     aboutTitleLine2: "نحن.",

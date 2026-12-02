@@ -86,6 +86,7 @@ export const en = {
     next: "Next",
     goToSlide: "Go to slide {n}",
     gallery: "Gallery",
+    dragToRotate: "Drag to rotate",
     tapToView: "Tap to view more",
     aboutTitle: "About",
     aboutTitleLine2: "Us.",
