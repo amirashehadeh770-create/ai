@@ -6,6 +6,7 @@ import { getStoreBySlug } from "@/lib/store-data";
 import { formatPrice } from "@/lib/format";
 import { AddToCartButton } from "@/components/store/AddToCartButton";
 import { getI18n, tf } from "@/lib/i18n";
+import { storeAccent } from "@/lib/store-themes";
 
 export const dynamic = "force-dynamic";
 
@@ -72,7 +73,7 @@ export default async function ProductPage({
               slug={product.slug}
               priceCents={product.priceCents}
               imageUrl={product.imageUrl}
-              accentColor={store.accentColor}
+              accentColor={storeAccent(store.slug, store.accentColor)}
               inStock={product.stock > 0}
             />
           </div>

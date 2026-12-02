@@ -3,6 +3,15 @@ import { notFound } from "next/navigation";
 import { getStoreBySlug } from "@/lib/store-data";
 import { StoreHeader } from "@/components/store/StoreHeader";
 import { getI18n, tf } from "@/lib/i18n";
+import { Montserrat } from "next/font/google";
+import { prisma } from "@/lib/prisma";
+import { getStoreTheme } from "@/lib/store-themes";
+import { ShowroomFrame } from "@/components/store/showroom/ShowroomFrame";
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+});
 
 export default async function StoreLayout({
   children,
@@ -19,6 +28,21 @@ export default async function StoreLayout({
   }
 
   const { t } = await getI18n();
+
+  if (getStoreTheme(store.slug).variant === "showroom") {
+    const categories = await prisma.category.findMany({
+      where: { storeId: store.id },
+      orderBy: { name: "asc" },
+      select: { slug: true, name: true },
+    });
+    return (
+      <div className={`${montserrat.variable} flex min-h-full flex-1 flex-col`}>
+        <ShowroomFrame storeSlug={store.slug} storeName={store.name} categories={categories}>
+          {children}
+        </ShowroomFrame>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-full flex-col bg-white text-neutral-900">

@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { getStoreBySlug } from "@/lib/store-data";
 import { formatPrice } from "@/lib/format";
 import { getI18n, tf } from "@/lib/i18n";
+import { getStoreTheme } from "@/lib/store-themes";
+import { ShowroomHome } from "@/components/store/showroom/ShowroomHome";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +64,23 @@ export default async function StoreHomePage({
 
   let productsHeading = activeCategory ? activeCategory.name : t.storeHome.allProducts;
   if (query) productsHeading = tf(t.storeHome.resultsFor, { q: query });
+
+  const theme = getStoreTheme(store.slug);
+  if (theme.variant === "showroom") {
+    return (
+      <ShowroomHome
+        t={t}
+        store={store}
+        bannerImage={theme.bannerImage}
+        categories={categories}
+        allProducts={allProducts}
+        products={products}
+        activeCategory={activeCategory?.slug}
+        query={query}
+        productsHeading={productsHeading}
+      />
+    );
+  }
 
   return (
     <div className="bg-white text-neutral-900">
