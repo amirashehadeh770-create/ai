@@ -21,6 +21,7 @@ export function ShowroomHome({
   t,
   store,
   bannerImage,
+  aboutImage,
   vehicle,
   vehicleColors,
   accent,
@@ -34,6 +35,7 @@ export function ShowroomHome({
   t: Dictionary;
   store: { slug: string; name: string; description: string };
   bannerImage: string;
+  aboutImage: string;
   vehicle: ShowroomVehicle;
   vehicleColors: string[];
   accent: string;
@@ -63,8 +65,6 @@ export function ShowroomHome({
     href: `${base}?category=${c.slug}#products`,
     active: activeCategory === c.slug,
   }));
-
-  const aboutImage = allProducts[1]?.imageUrl ?? allProducts[0]?.imageUrl;
 
   const perks = [t.storeHome.announceShipping, t.storeHome.announceSecure, t.storeHome.announceReturns];
 
@@ -105,11 +105,15 @@ export function ShowroomHome({
             </div>
 
             <div>
-              {aboutImage && (
-                <div className="relative aspect-[16/9] overflow-hidden rounded-md">
-                  <Image src={aboutImage} alt="" fill sizes="420px" className="object-cover" />
-                </div>
-              )}
+              <div className="relative aspect-[16/9] overflow-hidden rounded-md">
+                <Image
+                  src={aboutImage}
+                  alt={tf(t.showroom.aboutCaption, { store: store.name })}
+                  fill
+                  sizes="(min-width: 1024px) 420px, 90vw"
+                  className="object-cover"
+                />
+              </div>
               <p className="mt-4 text-xs font-medium tracking-wide uppercase">
                 {tf(t.showroom.aboutCaption, { store: store.name })}
               </p>
