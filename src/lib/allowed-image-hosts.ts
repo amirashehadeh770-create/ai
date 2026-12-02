@@ -3,7 +3,7 @@
  * Keep this in sync with `images.remotePatterns` in next.config.ts —
  * any image URL outside this list will crash rendering at runtime.
  */
-export const ALLOWED_IMAGE_HOSTS = ["picsum.photos"];
+export const ALLOWED_IMAGE_HOSTS = ["picsum.photos", "images.unsplash.com"];
 
 export function isAllowedImageUrl(url: string): boolean {
   try {
