@@ -92,6 +92,8 @@ export const en = {
     aboutTitleLine2: "Us.",
     aboutBody:
       "Every helmet, jacket and part in our catalog is picked by riders and tested on real roads. Orders are packed and shipped fast, checkout is handled securely by Stripe, and if something doesn't fit you have 30 days to send it back — so you spend less time waiting and more time riding.",
+    aboutBodyCar:
+      "Every intake, exhaust and upgrade in our catalog is picked by drivers and tested on real cars. Orders are packed and shipped fast, checkout is handled securely by Stripe, and if a part doesn't fit you have 30 days to send it back — so you spend less time waiting and more time driving.",
     aboutCaption: "{store} showroom",
     lineup: "The Lineup",
     search: "Search",

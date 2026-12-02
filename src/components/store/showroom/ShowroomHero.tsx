@@ -6,13 +6,12 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
 
-const Motorcycle3D = dynamic(() => import("./Motorcycle3D"), {
+import type { ShowroomVehicle } from "@/lib/store-themes";
+
+const Vehicle3D = dynamic(() => import("./Vehicle3D"), {
   ssr: false,
   loading: () => <div className="aspect-[4/3] w-full" />,
 });
-
-/** Bodywork colour of the 3D bike for each slide. */
-const BIKE_COLORS = ["#cfd3d6", "#1f4d46", "#2a2e31", "#8a7350", "#5b6770", "#7a2a26"];
 
 export type ShowroomSlide = {
   name: string;
@@ -24,7 +23,17 @@ export type ShowroomSlide = {
 
 type Tab = { label: string; href: string; active: boolean };
 
-export function ShowroomHero({ slides, tabs }: { slides: ShowroomSlide[]; tabs: Tab[] }) {
+export function ShowroomHero({
+  slides,
+  tabs,
+  vehicle,
+  vehicleColors,
+}: {
+  slides: ShowroomSlide[];
+  tabs: Tab[];
+  vehicle: ShowroomVehicle;
+  vehicleColors: string[];
+}) {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
 
@@ -50,8 +59,9 @@ export function ShowroomHero({ slides, tabs }: { slides: ShowroomSlide[]; tabs: 
           >
             {String(index + 1).padStart(2, "0")}
           </span>
-          <Motorcycle3D
-            color={BIKE_COLORS[index % BIKE_COLORS.length]}
+          <Vehicle3D
+            kind={vehicle}
+            color={vehicleColors[index % vehicleColors.length]}
             className="relative aspect-[4/3] w-full max-w-[640px] cursor-grab active:cursor-grabbing"
           />
           <p className="pointer-events-none absolute bottom-0 text-[11px] font-semibold uppercase tracking-[0.25em] text-moto-ink/50">

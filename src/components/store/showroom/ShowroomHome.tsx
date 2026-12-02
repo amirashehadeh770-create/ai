@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import { tf, type Dictionary } from "@/lib/i18n";
+import type { ShowroomVehicle } from "@/lib/store-themes";
 import { ShowroomHero, type ShowroomSlide } from "./ShowroomHero";
 import { ShowroomGallery } from "./ShowroomGallery";
 
@@ -20,6 +21,8 @@ export function ShowroomHome({
   t,
   store,
   bannerImage,
+  vehicle,
+  vehicleColors,
   categories,
   allProducts,
   products,
@@ -30,6 +33,8 @@ export function ShowroomHome({
   t: Dictionary;
   store: { slug: string; name: string; description: string };
   bannerImage: string;
+  vehicle: ShowroomVehicle;
+  vehicleColors: string[];
   categories: Category[];
   allProducts: Product[];
   products: Product[];
@@ -63,7 +68,7 @@ export function ShowroomHome({
 
   return (
     <div className="text-moto-ink">
-      <ShowroomHero slides={slides} tabs={tabs} />
+      <ShowroomHero slides={slides} tabs={tabs} vehicle={vehicle} vehicleColors={vehicleColors} />
 
       <ShowroomGallery items={gallery} />
 
@@ -94,7 +99,7 @@ export function ShowroomHome({
                 </h2>
                 <p className="text-sm leading-relaxed text-moto-ink/85">{store.description}</p>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-moto-ink/70">{t.showroom.aboutBody}</p>
+              <p className="mt-6 text-sm leading-relaxed text-moto-ink/70">{vehicle === "car" ? t.showroom.aboutBodyCar : t.showroom.aboutBody}</p>
             </div>
 
             <div>
